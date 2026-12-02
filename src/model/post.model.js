@@ -26,6 +26,10 @@ const postSchema = new mongoose.Schema({
     },
     userID:{
         type:String
+    },
+    publicationStatus:{
+        type:String,
+        default:"draft"
     }
 })
 

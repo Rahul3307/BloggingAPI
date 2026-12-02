@@ -3,7 +3,7 @@ import userModel from "../model/user.model.js";
 
 export async function createPost(req,res){
     const userID = req.user.userID
-    const{title,content} = req.body
+    const{title,content,publicationStatus} = req.body
 
     const user = await userModel.findById(userID)
 
@@ -17,7 +17,8 @@ export async function createPost(req,res){
         title:title,
         content:content,
         author:user.username,
-        userID:userID
+        userID:userID,
+        publicationStatus:publicationStatus
     })
 
     res.status(200).json({
@@ -35,7 +36,9 @@ export async function createPost(req,res){
 }
 
 export async function getAllPost(req,res){
-    const posts = await postModel.find({},{title:1,author:1,likes:1,_id:0})
+    const posts = await postModel.find({
+        publicationStatus:"published"
+    },{title:1,author:1,likes:1,_id:0})
 
 
     if(!posts){
@@ -55,7 +58,10 @@ export async function getAllPost(req,res){
 export async function getPostById(req,res){
     const postId = req.params.id
 
-    const postFetched = await postModel.findById(postId)
+    const postFetched = await postModel.findOne({
+        _id:postId,
+        publicationStatus:"published"
+    })
 
     if(!postFetched){
         return res.status(404).json({
@@ -71,5 +77,77 @@ export async function getPostById(req,res){
             likes:postFetched.likes
         },
         message:"Post fetched successfully"
+    })
+}
+
+export async function updatePost(req,res){
+    const userID = req.user.userID
+    const postIDtoUpdate = req.params.id
+    const updateValue = req.body
+
+    try{
+        const postUpdate = await postModel.findOneAndUpdate({
+            userID:userID,
+            _id:postIDtoUpdate
+        },updateValue,{
+        returnDocument:'after',
+        runValidators:true
+        })
+
+        if(!postUpdate){
+            return res.status(404).json({
+                message:"Post not found"
+            })
+        }
+
+        res.status(200).json({
+            postUpdate,
+            message:"Post updadted successfully"
+        })
+    }
+    catch(error){
+        res.status(500).json({
+            message:"Server errror"
+        })
+    }
+}
+
+export async function deletePost(req,res){
+    const userID = req.user.userID
+    const postIDtoDelete = req.params.id
+
+    const deletedPost = await postModel.findOneAndDelete({
+        userID:userID,
+        _id:postIDtoDelete
+    })
+
+    if(!deletedPost){
+        return res.status(404).json({
+            message:"Post not found"
+        })
+    }
+
+    res.status(200).json({
+        deletedPost,
+        message:"Post deleted successfully"
+    })
+}
+
+export async function getAllPostOfAUser(req,res){
+    const userID = req.params.id
+
+    const allPost = await postModel.find({
+        userID:userID,
+        publicationStatus:"published"
+    },{title:1,content:1,author:1,likes:1,_id:0})
+    if(!allPost){
+        return res.status(404).json({
+            message:"Post not found"
+        })
+    }
+
+    res.status(200).json({
+        allPost,
+        message:"Post fetched by a user successfully"
     })
 }
