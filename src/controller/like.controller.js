@@ -112,3 +112,26 @@ export async function disLikePost(req,res){
         message:"DisLiked the post"
     })
 }
+
+export async function getUserWhoLiked(req,res){
+    const userID = req.user.userID
+    const postID = req.params.id
+
+    const post = await postModel.findById(postID)
+                .populate("likes.userID","username")
+    
+    
+    if(!post){
+        return res.status(404).json({
+            message:"Post not found"
+        })
+    }
+    
+    const usersLiked = post.likes.map(user=>user.userID.username)
+
+    res.status(200).json({
+        usersLiked,
+        message:"Users fetched successfully"
+    })
+    
+}

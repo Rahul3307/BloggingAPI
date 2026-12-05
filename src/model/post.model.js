@@ -12,9 +12,18 @@ const postSchema = new mongoose.Schema({
     author:{
         type:String
     },
-    likes:{
-        type:Array,
-    },
+    likes: [
+    {
+        userID: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "user"
+        }
+        // postID: {
+        //     type: mongoose.Schema.Types.ObjectId,
+        //     ref: "post"
+        // }
+    }
+        ],
     dislikes:{
         type:Array,
     },
