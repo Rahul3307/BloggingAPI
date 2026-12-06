@@ -12,20 +12,28 @@ const postSchema = new mongoose.Schema({
     author:{
         type:String
     },
-    likes: [
-    {
-        userID: {
-            type: mongoose.Schema.Types.ObjectId,
-            ref: "user"
-        }
-        // postID: {
-        //     type: mongoose.Schema.Types.ObjectId,
-        //     ref: "post"
-        // }
-    }
-        ],
+    // likes: [
+    // {
+    //     userID: {
+    //         type: mongoose.Schema.Types.ObjectId,
+    //         ref: "user"
+    //     },
+    //     postID: {
+    //         type: mongoose.Schema.Types.ObjectId,
+    //         ref: "post"
+    //     }
+    // }
+    //     ],
+    likes:{
+        type:Number,
+        default:0
+    },
+    // dislikes:{
+    //     type:Array,
+    // },
     dislikes:{
-        type:Array,
+        type:Number,
+        default:0
     },
     createdDate:{
         type:Date,

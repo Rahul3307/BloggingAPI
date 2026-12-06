@@ -14,5 +14,6 @@ postRouter.delete('/posts/:id',middleWare,postController.deletePost)
 postRouter.post('/posts/:id/like',middleWare,likeController.likePost)
 postRouter.post('/posts/:id/dislike',middleWare,likeController.disLikePost)
 postRouter.get('/posts/:id/likes',middleWare,likeController.getUserWhoLiked)
+postRouter.delete('/posts/:id/like',middleWare,likeController.unlikePost)
  
 export default postRouter
