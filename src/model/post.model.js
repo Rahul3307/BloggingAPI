@@ -35,14 +35,6 @@ const postSchema = new mongoose.Schema({
         type:Number,
         default:0
     },
-    createdDate:{
-        type:Date,
-        default: Date.now
-    },
-    updatedDate:{
-        type:Date,
-        default: Date.now
-    },
     userID:{
         type:String
     },
@@ -50,6 +42,8 @@ const postSchema = new mongoose.Schema({
         type:String,
         default:"draft"
     }
+},{
+    timestamps:true
 })
 
 const postModel = mongoose.model("post",postSchema)

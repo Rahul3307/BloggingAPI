@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 
-const commentSchema = mongoose.Schema({
+const commentSchema = new mongoose.Schema({
     content:{
         type:String
     },
@@ -13,15 +13,9 @@ const commentSchema = mongoose.Schema({
         type:mongoose.Schema.Types.ObjectId,
         ref:"post",
         required:true
-    },
-    createdAt:{
-        type:Date,
-        default: Date.now
-    },
-    updatedAt:{
-        type:Date,
-        default:Date.now
     }
+},{
+    timestamps:true
 })
 
 const commentModel = mongoose.model('comment',commentSchema)
