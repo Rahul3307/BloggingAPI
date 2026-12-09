@@ -36,7 +36,7 @@ const postSchema = new mongoose.Schema({
         default:0
     },
     userID:{
-        type:String
+        type:mongoose.Schema.Types.ObjectId
     },
     publicationStatus:{
         type:String,
