@@ -13,7 +13,9 @@ if(!process.env.JWT_SECRET){
 const config = {
     MONGO_URI : process.env.MONGO_URI,
     JWT_SECRET:process.env.JWT_SECRET,
-    PORT:process.env.PORT,
+    // PORT:process.env.PORT,
+    // Default to port 3000 if PORT is not set in environment variables
+    PORT:process.env.PORT || 3000,
 
 }
 

@@ -8,4 +8,5 @@ authRouter.post('/register',authController.registerUser)
 authRouter.post('/login',authController.loginUser)
 authRouter.post('/logout',authController.logOutUser)
 
+
 export default authRouter

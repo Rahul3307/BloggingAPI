@@ -69,7 +69,7 @@ export async function getAllComments(req,res){
         })
     }
 
-    res.status(201).json({
+    res.status(200).json({
         comments,
         message:"Comments fetched successfully"
     })

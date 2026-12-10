@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BLOGGING API // EDITORIAL</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <div class="app-shell">
+        <!-- TOP NAVIGATION BAR -->
+        <header class="topbar">
+            <div class="brand">
+                <span class="brand-mark">BLG</span>
+                <span class="brand-title">BLOGGING_API // EDITORIAL</span>
+            </div>
+            <nav id="main-nav" class="nav hidden" aria-label="Main Navigation">
+                <button type="button" class="nav-btn active" data-view="feed">FEED</button>
+                <button type="button" class="nav-btn" data-view="users">USERS</button>
+                <button type="button" class="nav-btn" data-view="mine">MY POSTS</button>
+                <button type="button" class="nav-btn" data-view="write">WRITE</button>
+                <button type="button" class="nav-btn" data-view="profile">PROFILE</button>
+                <span id="nav-username" class="user-badge"></span>
+                <button type="button" id="logout-btn" class="btn btn-muted">LOGOUT</button>
+            </nav>
+        </header>
+
+        <!-- STATUS NOTIFICATION BANNER -->
+        <div id="status-banner" class="status-banner hidden" role="status" aria-live="polite">
+            <span id="status-text"></span>
+            <button type="button" id="status-close" class="status-close">X</button>
+        </div>
+
+        <!-- AUTH VIEW -->
+        <main id="auth-view" class="auth-container">
+            <section class="auth-card">
+                <div class="auth-header">
+                    <h1>ACCESS PORTAL</h1>
+                    <p>SIGN IN OR CREATE AN ACCOUNT TO PUBLISH AND ENGAGE</p>
+                </div>
+
+                <div class="tab-bar">
+                    <button type="button" id="tab-login" class="tab-btn active">LOGIN</button>
+                    <button type="button" id="tab-register" class="tab-btn">REGISTER</button>
+                </div>
+
+                <form id="login-form" class="form-stack">
+                    <div class="field">
+                        <label for="login-identifier">USERNAME OR EMAIL</label>
+                        <input type="text" id="login-identifier" required placeholder="Enter username or email">
+                    </div>
+                    <div class="field">
+                        <label for="login-password">PASSWORD</label>
+                        <input type="password" id="login-password" required placeholder="Enter password">
+                    </div>
+                    <button type="submit" class="btn btn-primary">LOGIN</button>
+                </form>
+
+                <form id="register-form" class="form-stack hidden">
+                    <div class="field">
+                        <label for="reg-username">USERNAME</label>
+                        <input type="text" id="reg-username" required placeholder="Choose a username">
+                    </div>
+                    <div class="field">
+                        <label for="reg-email">EMAIL</label>
+                        <input type="email" id="reg-email" required placeholder="you@example.com">
+                    </div>
+                    <div class="field">
+                        <label for="reg-password">PASSWORD</label>
+                        <input type="password" id="reg-password" required placeholder="Create a password">
+                    </div>
+                    <div class="field">
+                        <label for="reg-bio">BIO</label>
+                        <textarea id="reg-bio" rows="3" placeholder="Short bio (optional)"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">CREATE ACCOUNT</button>
+                </form>
+            </section>
+        </main>
+
+        <!-- APP VIEWS -->
+        <main id="app-view" class="main-container hidden">
+            <!-- FEED VIEW -->
+            <section id="view-feed" class="view-section">
+                <div class="section-header">
+                    <div>
+                        <h2>PUBLISHED FEED</h2>
+                        <p class="section-sub">ALL PUBLISHED ARTICLES FROM THE COMMUNITY</p>
+                    </div>
+                    <button type="button" id="refresh-feed-btn" class="btn btn-secondary">REFRESH</button>
+                </div>
+                <form id="feed-search-form" class="search-bar">
+                    <input type="text" id="feed-search-input" placeholder="SEARCH POSTS BY TITLE, CONTENT, OR AUTHOR...">
+                    <button type="submit" class="btn btn-primary">SEARCH</button>
+                    <button type="button" id="feed-search-clear" class="btn btn-muted hidden">CLEAR</button>
+                </form>
+                <div id="feed-list" class="post-grid"></div>
+            </section>
+
+            <!-- USERS SEARCH VIEW -->
+            <section id="view-users" class="view-section hidden">
+                <div class="section-header">
+                    <div>
+                        <h2>FIND USERS</h2>
+                        <p class="section-sub">SEARCH WRITERS, FOLLOW THEM, AND VIEW FOLLOWERS OR FOLLOWING</p>
+                    </div>
+                    <button type="button" id="refresh-users-btn" class="btn btn-secondary">REFRESH</button>
+                </div>
+                <form id="user-search-form" class="search-bar">
+                    <input type="text" id="user-search-input" placeholder="SEARCH USERS BY USERNAME OR BIO...">
+                    <button type="submit" class="btn btn-primary">SEARCH</button>
+                    <button type="button" id="user-search-clear" class="btn btn-muted hidden">CLEAR</button>
+                </form>
+                <div id="users-list" class="post-grid"></div>
+            </section>
+
+            <!-- MY POSTS VIEW -->
+            <section id="view-mine" class="view-section hidden">
+                <div class="section-header">
+                    <div>
+                        <h2>MY POSTS</h2>
+                        <p class="section-sub">MANAGE YOUR PUBLISHED ARTICLES AND DRAFTS</p>
+                    </div>
+                    <button type="button" id="new-post-shortcut" class="btn btn-primary">NEW POST</button>
+                </div>
+                <div id="mine-list" class="post-grid"></div>
+            </section>
+
+            <!-- WRITE / EDIT VIEW -->
+            <section id="view-write" class="view-section hidden">
+                <div class="section-header">
+                    <div>
+                        <h2 id="write-heading">CREATE NEW POST</h2>
+                        <p class="section-sub">COMPOSE AN ARTICLE AND CHOOSE PUBLICATION STATUS</p>
+                    </div>
+                    <button type="button" id="cancel-edit-btn" class="btn btn-muted hidden">CANCEL EDIT</button>
+                </div>
+                <form id="post-form" class="editor-card form-stack">
+                    <input type="hidden" id="edit-post-id">
+                    <div class="field">
+                        <label for="post-title">TITLE</label>
+                        <input type="text" id="post-title" required placeholder="Article headline">
+                    </div>
+                    <div class="field">
+                        <label for="post-status">PUBLICATION STATUS</label>
+                        <select id="post-status">
+                            <option value="published">PUBLISHED</option>
+                            <option value="draft">DRAFT</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="post-content">CONTENT</label>
+                        <textarea id="post-content" rows="10" required placeholder="Write your article here..."></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" id="post-submit-btn" class="btn btn-primary">PUBLISH POST</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- PROFILE VIEW -->
+            <section id="view-profile" class="view-section hidden">
+                <div class="section-header">
+                    <div>
+                        <h2>USER PROFILE</h2>
+                        <p class="section-sub">ACCOUNT DETAILS AND SETTINGS</p>
+                    </div>
+                </div>
+                <div class="profile-layout">
+                    <div class="profile-stats-card">
+                        <h3>ACCOUNT SUMMARY</h3>
+                        <div class="stat-row">
+                            <span class="stat-label">USERNAME</span>
+                            <span id="profile-username-display" class="stat-value">-</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">FOLLOWERS</span>
+                            <button type="button" id="profile-followers-btn" class="btn btn-muted stat-btn"><span id="profile-followers">0</span></button>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">FOLLOWING</span>
+                            <button type="button" id="profile-following-btn" class="btn btn-muted stat-btn"><span id="profile-following">0</span></button>
+                        </div>
+                    </div>
+
+                    <form id="profile-form" class="editor-card form-stack">
+                        <h3>UPDATE PROFILE</h3>
+                        <div class="field">
+                            <label for="profile-username">USERNAME</label>
+                            <input type="text" id="profile-username" required>
+                        </div>
+                        <div class="field">
+                            <label for="profile-bio">BIO</label>
+                            <textarea id="profile-bio" rows="4" placeholder="Tell readers about yourself"></textarea>
+                        </div>
+                        <div class="form-actions split">
+                            <button type="submit" class="btn btn-primary">SAVE CHANGES</button>
+                            <button type="button" id="delete-account-btn" class="btn btn-danger">DELETE ACCOUNT</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+        </main>
+
+        <!-- POST DETAIL MODAL -->
+        <div id="post-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <div class="modal-backdrop" id="modal-backdrop"></div>
+            <div class="modal-panel">
+                <div class="modal-header">
+                    <div>
+                        <span id="modal-author" class="meta-tag"></span>
+                        <span id="modal-date" class="meta-tag secondary"></span>
+                    </div>
+                    <button type="button" id="modal-close" class="btn btn-muted">CLOSE</button>
+                </div>
+                <h2 id="modal-title" class="modal-title"></h2>
+                <div id="modal-content" class="modal-body"></div>
+
+                <div class="modal-reactions">
+                    <button type="button" id="modal-like-btn" class="btn btn-primary">LIKE (<span id="modal-likes-count">0</span>)</button>
+                    <button type="button" id="modal-unlike-btn" class="btn btn-muted">UNLIKE</button>
+                    <button type="button" id="modal-dislike-btn" class="btn btn-accent">DISLIKE (<span id="modal-dislikes-count">0</span>)</button>
+                    <button type="button" id="modal-likers-btn" class="btn btn-secondary">LIKED BY</button>
+                </div>
+
+                <div id="modal-likers-box" class="likers-box hidden">
+                    <h4>USERS WHO LIKED THIS POST</h4>
+                    <div id="modal-likers-list" class="likers-list"></div>
+                </div>
+
+                <div class="comments-section">
+                    <h3>COMMENTS</h3>
+                    <form id="comment-form" class="comment-form">
+                        <input type="text" id="comment-input" required placeholder="Write a comment...">
+                        <button type="submit" class="btn btn-primary">POST COMMENT</button>
+                    </form>
+                    <div id="comments-list" class="comments-list"></div>
+                </div>
+            </div>
+        </div>
+        <!-- FOLLOWERS / FOLLOWING MODAL -->
+        <div id="follow-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="follow-modal-title">
+            <div class="modal-backdrop" id="follow-modal-backdrop"></div>
+            <div class="modal-panel">
+                <div class="modal-header">
+                    <h2 id="follow-modal-title" class="modal-title">FOLLOWERS</h2>
+                    <button type="button" id="follow-modal-close" class="btn btn-muted">CLOSE</button>
+                </div>
+                <div id="follow-modal-list" class="comments-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/app.js"></script>
+</body>
+</html>

@@ -10,6 +10,8 @@ const app = express();
 
 app.use(express.json());
 app.use(cookieParser());
+// Serve the static frontend files from the public directory
+app.use(express.static("public"));
 
 app.use('/api/auth',authRouter)
 app.use('/api/users',userRouter)

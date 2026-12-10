@@ -24,6 +24,7 @@ const postSchema = new mongoose.Schema({
     //     }
     // }
     //     ],
+    // Total number of likes on the post (individual likes are stored in the like collection)
     likes:{
         type:Number,
         default:0
@@ -31,6 +32,7 @@ const postSchema = new mongoose.Schema({
     // dislikes:{
     //     type:Array,
     // },
+    // Total number of dislikes on the post (individual dislikes are stored in the dislike collection)
     dislikes:{
         type:Number,
         default:0

@@ -1,24 +1,25 @@
 import mongoose from "mongoose";
 
+// Schema for storing user-to-user follow relationships in a dedicated collection
 const followSchema = new mongoose.Schema({
-    follower:{
-        type:mongoose.Schema.Types.ObjectId,
-        ref:'user'
+    followerID:{
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "user",
+        required:true
     },
-    following:{
-        type:mongoose.Schema.Types.ObjectId,
-        ref:'user'
-    },
-
+    followingID:{
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "user",
+        required:true
+    }
 },{
     timestamps:true
 })
 
-followSchema.index({
-    follower:1,
-    following:1
-},{unique:true})
+// Ensure a user can only follow another user once
+followSchema.index({ followerID: 1, followingID: 1 }, { unique: true })
 
-const followModel = mongoose.model('follow',followSchema)
+// Mongoose model for the "follow" collection
+const followModel = mongoose.model("follow",followSchema)
 
 export default followModel

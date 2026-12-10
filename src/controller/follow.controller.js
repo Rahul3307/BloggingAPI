@@ -101,5 +101,41 @@ export async function unfollowUser(req,res){
 }
 
 export async function getFollowers(req,res) {
+
+    const followersUserID = req.params.id
+
+    const doesUserFollowerExist = await userModel.findById(followersUserID)
+    if(!doesUserFollowerExist){
+        return res.status(404).json({
+            message:"User not found"
+        })
+    }
+
+    const followers = await followModel.find({following:followersUserID})
+                            .populate('follower','username')
+
     
+    res.status(200).json({
+        followers,
+        message:"Followers fetched successfully"
+    })
+}
+
+export async function getFollowing(req,res){
+    const userIDofFollowing = req.params.id
+
+    const doesUserExists = await userModel.findById(userIDofFollowing)
+    if(!doesUserExists){
+        return res.status(404).json({
+            message:"User not found"
+        })
+    }
+
+    const followings = await followModel.find({follower:userIDofFollowing})
+                        .populate('following','username')
+    
+    res.status(200).json({
+        followings,
+        message:"Followings fetched successfully"
+    })
 }
